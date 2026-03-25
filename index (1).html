@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Directorio Elite | Colección Vintage</title>
+    
+    <!-- Tailwind CSS (Framework principal para estilos estéticos) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Bootstrap Icons (Herramienta práctica de Bootstrap) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts para toque Vintage/Aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+
+    <!-- Configuración de colores de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        vintage: {
+                            dark: '#0c0a09', // Fondo casi negro cálido
+                            card: '#1c1917', // Fondo de tarjeta
+                            gold: '#d4af37', // Dorado clásico
+                            goldMuted: '#aa8c2c', // Dorado oscuro
+                            cream: '#fef3c7', // Texto claro vintage
+                            sepia: '#78716c'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        cinzel: ['"Cinzel"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ==================================================
+           ESTILOS PERSONALIZADOS & ANIMACIONES ÚNICAS
+           ================================================== */
+        
+        body {
+            background-color: #0c0a09;
+            color: #fef3c7;
+            overflow-x: hidden;
+        }
+
+        /* Textura de ruido vintage superpuesta */
+        .noise-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+            opacity: 0.03;
+            z-index: 9999;
+        }
+
+        /* Brillo e iluminación en títulos (Glow Effect) */
+        .glow-title {
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.4), 
+                         0 0 20px rgba(212, 175, 55, 0.2),
+                         0 0 40px rgba(212, 175, 55, 0.1);
+        }
+
+        .glow-text-hover:hover {
+            text-shadow: 0 0 8px rgba(254, 243, 199, 0.8);
+        }
+
+        /* Scroll Reveal System */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Retrasos en escalera para el Grid */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Sistema 3D de Flip Cards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .group:hover .flip-inner {
+            transform: rotateY(180deg);
+        }
+        
+        /* Botón animado vintage */
+        .vintage-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .vintage-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .vintage-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Animación del scroll mouse */
+        @keyframes bounce-scroll {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+        .animate-bounce-scroll {
+            animation: bounce-scroll 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-vintage-gold selection:text-vintage-dark">
+
+    <!-- Capa de ruido vintage -->
+    <div class="noise-overlay"></div>
+
+    <!-- ================= HERO SECTION ================= -->
+    <header class="relative h-screen flex flex-col items-center justify-center overflow-hidden border-b border-vintage-gold/20">
+        <!-- Fondo con gradiente radial sutil -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-vintage-card to-vintage-dark z-0"></div>
+        
+        <div class="relative z-10 text-center px-4 reveal active">
+            <span class="text-vintage-gold font-cinzel tracking-[0.3em] uppercase text-sm mb-4 block">Exclusividad & Prestigio</span>
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-vintage-cream mb-6 glow-title">
+                La Élite Mundial
+            </h1>
+            <p class="text-vintage-sepia font-light max-w-xl mx-auto text-lg md:text-xl italic mb-10">
+                "Un recorrido interactivo por las marcas que han definido la moda, el entretenimiento y la historia contemporánea."
+            </p>
+            
+            <!-- Mouse Scroll Indicator -->
+            <div class="mt-16 flex flex-col items-center justify-center opacity-70">
+                <span class="text-xs tracking-widest uppercase text-vintage-sepia mb-2">Descubrir</span>
+                <div class="w-[30px] h-[50px] border-2 border-vintage-gold rounded-full flex justify-center pt-2">
+                    <div class="w-1 h-3 bg-vintage-gold rounded-full animate-bounce-scroll"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="py-24 px-6 md:px-12 lg:px-24 max-w-7xl mx-auto space-y-32">
+
+        <!-- SECCIÓN 1: MODA (Alta Costura) -->
+        <section>
+            <div class="text-center mb-16 reveal">
+                <i class="bi bi-stars text-vintage-gold text-3xl mb-3 inline-block"></i>
+                <h2 class="text-3xl md:text-4xl font-cinzel text-vintage-cream glow-title border-b border-vintage-gold/30 pb-4 inline-block">
+                    Alta Costura
+                </h2>
+                <p class="text-vintage-sepia mt-4 font-serif italic">El arte de vestir con elegancia e innovación.</p>
+            </div>
+
+            <!-- Grid de Bootstrap adaptado con Tailwind -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 1. GUCCI -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <!-- Frente (Logo) -->
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.gucci.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-1/images-1.png" alt="GUCCI logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <!-- Dorso (Info) -->
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-gem text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Gucci</h4>
+                            <p class="text-sm font-medium mb-4">Lujo italiano fundado en Florencia en 1921. Icono de la marroquinería y la moda audaz.</p>
+                            <a href="https://www.gucci.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. PRADA -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-100">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.prada.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-2/images-10.png" alt="PRADA logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-handbag-fill text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Prada</h4>
+                            <p class="text-sm font-medium mb-4">Sinónimo de elegancia intelectual y minimalismo excéntrico desde 1913.</p>
+                            <a href="https://www.prada.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. BALENCIAGA -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-200">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.balenciaga.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-3/images-2.png" alt="BALENCIAGA logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-scissors text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Balenciaga</h4>
+                            <p class="text-sm font-medium mb-4">Fundada por Cristóbal Balenciaga. Moda vanguardista, siluetas disruptivas y lujo moderno.</p>
+                            <a href="https://www.balenciaga.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. FENDI -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-300 lg:col-start-2">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.fendi.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-4/images-3.png" alt="FENDI logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-suit-diamond-fill text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Fendi</h4>
+                            <p class="text-sm font-medium mb-4">Casa de moda italiana destacada por su artesanía inmaculada y el icónico logo FF.</p>
+                            <a href="https://www.fendi.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. VERSACE -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-100">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.versace.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-5/images-4.png" alt="VERSACE logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-brightness-high-fill text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Versace</h4>
+                            <p class="text-sm font-medium mb-4">Lujo audaz, estampados vibrantes y la mitológica Medusa como emblema de poder.</p>
+                            <a href="https://www.versace.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: ENTRETENIMIENTO Y ESTILO -->
+        <section>
+            <div class="text-center mb-16 reveal">
+                <i class="bi bi-film text-vintage-gold text-3xl mb-3 inline-block"></i>
+                <h2 class="text-3xl md:text-4xl font-cinzel text-vintage-cream glow-title border-b border-vintage-gold/30 pb-4 inline-block">
+                    Cultura & Estilo
+                </h2>
+                <p class="text-vintage-sepia mt-4 font-serif italic">Los medios que dictan las tendencias mundiales.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- 6. VOGUE -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.vogue.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-6/images-5.png" alt="VOGUE logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-book text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Vogue</h4>
+                            <p class="text-sm font-medium mb-4">"La Biblia de la Moda". Publicación mensual que marca el pulso del estilo global desde 1892.</p>
+                            <a href="https://www.vogue.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. HBO -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-100">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.hbo.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-7/images-6.png" alt="HBO logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-tv-fill text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">HBO</h4>
+                            <p class="text-sm font-medium mb-4">Televisión premium. Cuna de narrativas legendarias y producciones cinematográficas para la pantalla chica.</p>
+                            <a href="https://www.hbo.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: NOTICIAS (Prensa y Actualidad) -->
+        <section class="pb-24">
+            <div class="text-center mb-16 reveal">
+                <i class="bi bi-newspaper text-vintage-gold text-3xl mb-3 inline-block"></i>
+                <h2 class="text-3xl md:text-4xl font-cinzel text-vintage-cream glow-title border-b border-vintage-gold/30 pb-4 inline-block">
+                    Prensa Internacional
+                </h2>
+                <p class="text-vintage-sepia mt-4 font-serif italic">La verdad, contada por los gigantes de la información.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 8. THE NEW YORK TIMES -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm px-4 text-center">
+                            <a href="https://www.nytimes.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-8/images-7.png" alt="The New York Times logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-globe-americas text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">The New York Times</h4>
+                            <p class="text-sm font-medium mb-4">Periodismo de excelencia galardonado. "Todas las noticias aptas para ser impresas".</p>
+                            <a href="https://www.nytimes.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. CNN -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-100">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://edition.cnn.com" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-9/images-8.png" alt="CNN logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-broadcast text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">CNN</h4>
+                            <p class="text-sm font-medium mb-4">Cable News Network. Cobertura global en vivo y noticias de última hora desde 1980.</p>
+                            <a href="https://edition.cnn.com" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. LE MONDE -->
+                <div class="group perspective-1000 h-64 w-full cursor-pointer reveal delay-200">
+                    <div class="flip-inner relative w-full h-full duration-700 transform-style-3d shadow-2xl">
+                        <div class="absolute w-full h-full backface-hidden flex items-center justify-center bg-vintage-card border border-vintage-gold/20 rounded-sm">
+                            <a href="https://www.lemonde.fr" target="_blank" class="flex items-center justify-center w-full h-full"><img src="images-10/images-9.png" alt="Le Monde logo" class="max-h-32 object-contain"></a>
+                        </div>
+                        <div class="absolute w-full h-full backface-hidden rotate-y-180 bg-vintage-gold text-vintage-dark p-6 flex flex-col items-center justify-center rounded-sm text-center">
+                            <i class="bi bi-pen-fill text-2xl mb-2"></i>
+                            <h4 class="font-cinzel font-bold text-lg mb-2">Le Monde</h4>
+                            <p class="text-sm font-medium mb-4">El diario francés de referencia internacional. Análisis profundo y periodismo intelectual.</p>
+                            <a href="https://www.lemonde.fr" target="_blank" class="vintage-btn px-6 py-2 border border-vintage-dark font-cinzel text-sm font-bold hover:bg-vintage-dark hover:text-vintage-gold">Visitar Sitio</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-vintage-gold/20 py-8 text-center bg-[#080706] reveal relative z-10">
+        <p class="font-serif text-vintage-sepia text-sm">
+            &copy; 2026 Directorio Elite. Una experiencia interactiva.<br>
+            <span class="text-xs font-sans mt-2 inline-block opacity-60">Diseñado con estilo, Tailwind CSS y toques de Bootstrap.</span>
+        </p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT: LOGICA DINÁMICA ================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            
+            // Función para el efecto Reveal on Scroll
+            const reveals = document.querySelectorAll(".reveal");
+
+            const revealOnScroll = () => {
+                const windowHeight = window.innerHeight;
+                // Ajustamos cuándo aparece el elemento
+                const elementVisible = 120; 
+
+                reveals.forEach((reveal) => {
+                    const elementTop = reveal.getBoundingClientRect().top;
+                    
+                    if (elementTop < windowHeight - elementVisible) {
+                        reveal.classList.add("active");
+                    }
+                });
+            };
+
+            // Escuchar el evento de scroll
+            window.addEventListener("scroll", revealOnScroll);
+            
+            // Disparar una vez al cargar por si elementos ya están en pantalla
+            setTimeout(revealOnScroll, 100);
+            
+            // Efecto sutil de movimiento del mouse sobre las tarjetas
+            const cards = document.querySelectorAll('.perspective-1000');
+            cards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    // Solo activar si no está en estado "hover" girado
+                    if(!card.matches(':hover')) return; 
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    
+                    // Iluminación dinámica sutil en el borde de la carta al mover el mouse
+                    card.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(212, 175, 55, 0.1), transparent 40%)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.background = '';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
